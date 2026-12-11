@@ -15,7 +15,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "hono": "^4.2.3",
+    "hono": "^5.0.0",
     "honox": "^0.1.9",
     "temporal-polyfill-lite": "1.0.3"
   },
