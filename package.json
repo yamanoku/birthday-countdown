@@ -27,7 +27,7 @@
     "@tailwindcss/vite": "4.3.3",
     "miniflare": "5.20261208.1",
     "tailwindcss": "4.3.3",
-    "takumi-js": "2.22.1",
+    "takumi-js": "2.23.2",
     "vite": "^8.0.0",
     "vitest": "^5.0.0",
     "wrangler": "4.173.1"
