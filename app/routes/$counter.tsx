@@ -27,7 +27,6 @@ export default function Counter(props: BirthdayStatus) {
     };
   });
 
-  // 構造が変わるのは誕生日フラグだけ。数値は signal のまま渡してテキストだけ更新する。
   const isBirthday = computed(() => status.value.isBirthday);
   const age = computed(() => status.value.age);
   const days = computed(() => String(status.value.days));
