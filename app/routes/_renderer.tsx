@@ -18,7 +18,6 @@ export default jsxRenderer(({ children, title = SITE_TITLE }, c: Context) => {
     <html lang="ja">
       <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
@@ -46,7 +45,7 @@ export default jsxRenderer(({ children, title = SITE_TITLE }, c: Context) => {
         />
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/reset-css@2.2.1/reset.css"
+          href="https://cdn.jsdelivr.net/npm/reset-css@5.0.2/reset.css"
         />
       </head>
       <body class="text-white text-center px-10 bg-navy-blue">{children}</body>
