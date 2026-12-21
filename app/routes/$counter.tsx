@@ -1,4 +1,4 @@
-import { useEffect, useState } from "hono/jsx";
+import { computed, effect, signal } from "hono/jsx/signal";
 import { type BirthdayStatus, getBirthdayStatus } from "../utils";
 
 const GIFT_LINKS = [
@@ -12,11 +12,11 @@ const TIMELINE_LINK = {
 } as const;
 
 export default function Counter(props: BirthdayStatus) {
-  const [status, setStatus] = useState(props);
+  const status = signal(props);
 
-  useEffect(() => {
+  effect(() => {
     const updateCountdown = () => {
-      setStatus(getBirthdayStatus());
+      status.value = getBirthdayStatus();
     };
 
     updateCountdown();
@@ -25,14 +25,19 @@ export default function Counter(props: BirthdayStatus) {
     return () => {
       clearInterval(intervalId);
     };
-  }, []);
+  });
 
-  const { isBirthday, age, days, hours, minutes, seconds } = status;
+  const isBirthday = computed(() => status.value.isBirthday);
+  const age = computed(() => status.value.age);
+  const days = computed(() => String(status.value.days));
+  const hours = computed(() => String(status.value.hours).padStart(2, "0"));
+  const minutes = computed(() => String(status.value.minutes).padStart(2, "0"));
+  const seconds = computed(() => String(status.value.seconds).padStart(2, "0"));
   const counts = [
-    { unit: "day", value: String(days) },
-    { unit: "hour", value: String(hours).padStart(2, "0") },
-    { unit: "min", value: String(minutes).padStart(2, "0") },
-    { unit: "sec", value: String(seconds).padStart(2, "0") }
+    { unit: "day", value: days },
+    { unit: "hour", value: hours },
+    { unit: "min", value: minutes },
+    { unit: "sec", value: seconds }
   ];
 
   return (
@@ -53,7 +58,7 @@ export default function Counter(props: BirthdayStatus) {
         </svg>
       </div>
       <div class="mt-20">
-        {isBirthday ? (
+        {isBirthday.value ? (
           <>
             <p class="text-display leading-[1.4]">
               今日はやまのくの誕生日です
