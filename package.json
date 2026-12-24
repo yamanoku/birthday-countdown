@@ -20,18 +20,18 @@
     "temporal-polyfill-lite": "1.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@cloudflare/workers-types": "5.20261217.1",
     "@hono/vite-build": "1.13.0",
     "@hono/vite-dev-server": "0.26.1",
     "@tailwindcss/vite": "4.3.3",
     "cf": "1.4.0",
-    "miniflare": "5.20261216.0",
+    "miniflare": "5.20261217.1",
     "tailwindcss": "4.3.3",
     "takumi-js": "2.23.2",
     "vite": "^8.0.0",
     "vitest": "^5.0.0",
-    "wrangler": "4.176.0"
+    "wrangler": "4.177.0"
   },
   "author": "yamanoku",
   "license": "MIT",
