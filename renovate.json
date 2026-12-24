@@ -18,6 +18,7 @@
     {
       "groupName": "cloudflare workers toolchain",
       "matchPackageNames": [
+        "cf",
         "wrangler",
         "@cloudflare/workers-types"
       ]

@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build --mode client && vite build",
-    "preview": "wrangler dev",
-    "deploy": "npm run build && wrangler deploy",
+    "preview": "cf dev",
+    "deploy": "npm run build && cf deploy",
     "biome": "biome check --write .",
     "biome:ci": "biome ci .",
     "test": "vitest run",
@@ -25,6 +25,7 @@
     "@hono/vite-build": "1.13.0",
     "@hono/vite-dev-server": "0.26.1",
     "@tailwindcss/vite": "4.3.3",
+    "cf": "1.4.0",
     "miniflare": "5.20261217.1",
     "tailwindcss": "4.3.3",
     "takumi-js": "2.23.2",
