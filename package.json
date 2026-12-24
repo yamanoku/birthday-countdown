@@ -30,7 +30,7 @@
     "takumi-js": "2.23.2",
     "vite": "^8.0.0",
     "vitest": "^5.0.0",
-    "wrangler": "4.176.0"
+    "wrangler": "4.177.0"
   },
   "author": "yamanoku",
   "license": "MIT",
