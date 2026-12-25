@@ -41,34 +41,32 @@ export default function Counter(props: BirthdayStatus) {
   ];
 
   return (
-    <>
-      <div class="mt-60">
-        <svg
-          width="180"
-          height="180"
-          viewBox="0 0 246 242"
-          role="img"
-          aria-label="yamanoku"
-        >
-          <path
-            style="transform: translate(-64px, -67px); fill: #fff"
-            fill-rule="evenodd"
-            d="M64,67v54l82,82-46,46v60h56L310,155V96H230l-21,20L160,67H64ZM176,203l-45,46h25L293,113H230l-39,39-31-31H94Z"
-          />
-        </svg>
-      </div>
-      <div class="mt-20">
+    <main>
+      <svg
+        class="logo"
+        width="180"
+        height="180"
+        viewBox="0 0 246 242"
+        role="img"
+        aria-label="yamanoku"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M64,67v54l82,82-46,46v60h56L310,155V96H230l-21,20L160,67H64ZM176,203l-45,46h25L293,113H230l-39,39-31-31H94Z"
+        />
+      </svg>
+      <div class="panel">
         {isBirthday.value ? (
           <>
-            <p class="text-display leading-[1.4]">
+            <h1 class="display">
               今日はやまのくの誕生日です
               <br />
               今年で{age}歳になりました！
-            </p>
+            </h1>
             {[...GIFT_LINKS].map(({ href, label }) => (
               <a
                 key={href}
-                class="border border-blue-violet bg-blue-light rounded-button inset-shadow-button text-white block text-button-label mt-32 mx-auto max-w-360 py-15 no-underline"
+                class="gift"
                 href={href}
                 target="_blank"
                 rel="noreferrer"
@@ -76,37 +74,29 @@ export default function Counter(props: BirthdayStatus) {
                 {label}
               </a>
             ))}
-            <div class="mt-24">
-              <a
-                key={TIMELINE_LINK.href}
-                class="text-white text-link hover:no-underline"
-                href={TIMELINE_LINK.href}
-                target="_blank"
-                rel="noreferrer"
-              >
+            <p class="timeline">
+              <a href={TIMELINE_LINK.href} target="_blank" rel="noreferrer">
                 {TIMELINE_LINK.label}
               </a>
-            </div>
+            </p>
           </>
         ) : (
           <>
             <noscript>
               JavaScriptを許可するとカウントダウンタイマーが動きます
             </noscript>
-            <div class="text-display">やまのくの誕生日まで</div>
-            <div class="flex items-center justify-center mt-25">
+            <h1 class="display">やまのくの誕生日まで</h1>
+            <ul class="counts">
               {counts.map(({ unit, value }) => (
-                <p key={unit}>
-                  <span class="block text-count-number mx-10 tracking-number">
-                    {value}
-                  </span>
-                  <span class="block text-count-value text-gray">{unit}</span>
-                </p>
+                <li key={unit}>
+                  <span class="count-number">{value}</span>
+                  <span class="count-unit">{unit}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </>
         )}
       </div>
-    </>
+    </main>
   );
 }
