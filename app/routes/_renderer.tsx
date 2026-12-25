@@ -19,6 +19,7 @@ export default jsxRenderer(({ children, title = SITE_TITLE }, c: Context) => {
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="text-scale" content="scale" />
         <title>{title}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
         <meta property="og:url" content={SITE_URL} />
@@ -37,6 +38,10 @@ export default jsxRenderer(({ children, title = SITE_TITLE }, c: Context) => {
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
         <meta name="twitter:image" content={ogImage} />
         <meta name="twitter:image:alt" content={ogAlt} />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/reset-css@2.2.1/reset.css"
+        />
         <Script src="/app/client.ts" />
         <Link href="/app/style.css" rel="stylesheet" />
         <link
@@ -44,12 +49,8 @@ export default jsxRenderer(({ children, title = SITE_TITLE }, c: Context) => {
           type="image/x-icon"
           href="https://yamanoku.net/favicon.ico"
         />
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/reset-css@2.2.1/reset.css"
-        />
       </head>
-      <body class="text-white text-center px-10 bg-navy-blue">{children}</body>
+      <body>{children}</body>
     </html>
   );
 });

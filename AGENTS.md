@@ -2,7 +2,7 @@
 
 ## Cursor Cloud specific instructions
 
-This is a single-product repo: a birthday countdown web app built with **HonoX** (Hono + file-based routing, SSR + client islands), **Tailwind CSS v4**, and the TC39 **Temporal** API, targeting **Cloudflare Workers**. There is no backend/database/auth — all countdown data is computed from the system clock, so no environment variables or secrets are needed for local development.
+This is a single-product repo: a birthday countdown web app built with **HonoX** (Hono + file-based routing, SSR + client islands), plain CSS in `app/style.css`, and the TC39 **Temporal** API, targeting **Cloudflare Workers**. There is no backend/database/auth — all countdown data is computed from the system clock, so no environment variables or secrets are needed for local development.
 
 Standard commands live in `package.json` scripts; use those rather than duplicating them here:
 
