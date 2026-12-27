@@ -58,6 +58,10 @@ describe("Counter", () => {
 
     expect(html).toContain("今日はやまのくの誕生日です");
     expect(html).toContain("今年で37歳になりました！");
+    expect(html).not.toContain('role="timer"');
+    expect(html).toContain(
+      '<div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>'
+    );
     expect(timeline?.text.length).toBeGreaterThan(0);
     for (const href of GIFT_HREFS) {
       expect(
@@ -80,7 +84,16 @@ describe("Counter", () => {
     );
 
     expect(html).not.toContain(TIMELINE_HREF);
+    expect(html).toContain('id="countdown-heading"');
     expect(html).toContain("やまのくの誕生日まで");
+    expect(html).toContain(
+      'role="timer" aria-live="off" aria-labelledby="countdown-heading"'
+    );
+    expect(html).toContain('<span class="visually-hidden">あと8時間</span>');
+    expect(html).toContain('<ul class="counts" aria-hidden="true">');
+    expect(html).toContain(
+      '<div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>'
+    );
     expect(html).toContain(">0<");
     expect(html).toContain(">08<");
     expect(html).toContain(">day<");
@@ -103,6 +116,9 @@ describe("Counter", () => {
 
     expect(html).not.toContain(TIMELINE_HREF);
     expect(html).toContain("やまのくの誕生日まで");
+    expect(html).toContain(
+      '<span class="visually-hidden">あと10日4時間3分2秒</span>'
+    );
     expect(html).toContain(">10<");
     expect(html).toContain(">04<");
     expect(html).toContain(">03<");

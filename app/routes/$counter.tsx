@@ -1,5 +1,10 @@
 import { computed, effect, signal } from "hono/jsx/signal";
-import { type BirthdayStatus, getBirthdayStatus } from "../utils";
+import {
+  type BirthdayStatus,
+  formatRemainingTime,
+  getBirthdayStatus,
+  getCountdownAnnouncement
+} from "../utils";
 
 const GIFT_LINKS = [
   { href: "https://amzn.asia/cti4d0v", label: "欲しいものを送ってやる" },
@@ -11,16 +16,32 @@ const TIMELINE_LINK = {
   label: "これまでの歴史を見る"
 } as const;
 
+const COUNTDOWN_HEADING_ID = "countdown-heading";
+
 export default function Counter(props: BirthdayStatus) {
   const status = signal(props);
+  const announcement = signal("");
 
   effect(() => {
-    const updateCountdown = () => {
-      status.value = getBirthdayStatus();
+    const updateCountdown = (shouldAnnounce: boolean) => {
+      const prev = status.peek();
+      const next = getBirthdayStatus();
+      status.value = next;
+
+      if (!shouldAnnounce) {
+        return;
+      }
+
+      const message = getCountdownAnnouncement(prev, next);
+      if (message !== null) {
+        announcement.value = message;
+      }
     };
 
-    updateCountdown();
-    const intervalId = setInterval(updateCountdown, 1000);
+    updateCountdown(false);
+    const intervalId = setInterval(() => {
+      updateCountdown(true);
+    }, 1000);
 
     return () => {
       clearInterval(intervalId);
@@ -33,6 +54,7 @@ export default function Counter(props: BirthdayStatus) {
   const hours = computed(() => String(status.value.hours).padStart(2, "0"));
   const minutes = computed(() => String(status.value.minutes).padStart(2, "0"));
   const seconds = computed(() => String(status.value.seconds).padStart(2, "0"));
+  const remainingTime = computed(() => formatRemainingTime(status.value));
   const counts = [
     { unit: "day", value: days },
     { unit: "hour", value: hours },
@@ -85,17 +107,34 @@ export default function Counter(props: BirthdayStatus) {
             <noscript>
               JavaScriptを許可するとカウントダウンタイマーが動きます
             </noscript>
-            <h1 class="display">やまのくの誕生日まで</h1>
-            <ul class="counts">
-              {counts.map(({ unit, value }) => (
-                <li key={unit}>
-                  <span class="count-number">{value}</span>
-                  <span class="count-unit">{unit}</span>
-                </li>
-              ))}
-            </ul>
+            <h1 id={COUNTDOWN_HEADING_ID} class="display">
+              やまのくの誕生日まで
+            </h1>
+            <div
+              role="timer"
+              aria-live="off"
+              aria-labelledby={COUNTDOWN_HEADING_ID}
+            >
+              <span class="visually-hidden">{remainingTime}</span>
+              <ul class="counts" aria-hidden="true">
+                {counts.map(({ unit, value }) => (
+                  <li key={unit}>
+                    <span class="count-number">{value}</span>
+                    <span class="count-unit">{unit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </>
         )}
+      </div>
+      <div
+        class="visually-hidden"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {announcement}
       </div>
     </main>
   );
