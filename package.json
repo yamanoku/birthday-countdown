@@ -23,7 +23,7 @@
     "@biomejs/biome": "2.6.12",
     "@cloudflare/workers-types": "5.20261223.1",
     "@hono/vite-build": "1.13.0",
-    "@hono/vite-dev-server": "0.26.1",
+    "@hono/vite-dev-server": "0.27.0",
     "cf": "1.4.0",
     "miniflare": "5.20261217.1",
     "takumi-js": "2.24.2",
