@@ -113,4 +113,13 @@ describe("Counter", () => {
       false
     );
   });
+
+  it("カウントダウンは毎秒読み上げられないよう timer ロールと aria-live=off を付ける", () => {
+    const html = render(
+      status({ dateDays: 12, isBirthday: false, isEve: false })
+    );
+    expect(html).toContain('role="timer"');
+    expect(html).toContain('aria-live="off"');
+    expect(html).toContain('aria-label="やまのくの誕生日までの残り時間"');
+  });
 });

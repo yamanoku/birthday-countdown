@@ -86,7 +86,13 @@ export default function Counter(props: BirthdayStatus) {
               JavaScriptを許可するとカウントダウンタイマーが動きます
             </noscript>
             <h1 class="display">やまのくの誕生日まで</h1>
-            <ul class="counts">
+            <ul
+              class="counts"
+              role="timer"
+              aria-live="off"
+              aria-atomic="true"
+              aria-label="やまのくの誕生日までの残り時間"
+            >
               {counts.map(({ unit, value }) => (
                 <li key={unit}>
                   <span class="count-number">{value}</span>
