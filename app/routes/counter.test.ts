@@ -2,7 +2,7 @@ import { jsx } from "hono/jsx";
 import { renderToString } from "hono/jsx/dom/server";
 import { describe, expect, it } from "vitest";
 import type { BirthdayStatus } from "../utils";
-import Counter from "./$counter";
+import Counter, { countdownAnnouncement } from "./$counter";
 
 const TIMELINE_HREF = "https://scrapbox.io/yamanoku-timeline/";
 const GIFT_HREFS = [
@@ -112,5 +112,58 @@ describe("Counter", () => {
     expect(anchors(html).some((link) => link.href === TIMELINE_HREF)).toBe(
       false
     );
+  });
+  it("スクリーンリーダーには毎秒の数字ではなく分単位の残り時間だけを伝える", () => {
+    const html = render(status({ dateDays: 12 }));
+
+    const live = html.match(
+      /<p class="sr-only" role="status" aria-live="polite" aria-atomic="true">([\s\S]*?)<\/p>/
+    )?.[1];
+    expect(live?.trim()).toBe("誕生日まであと10日4時間3分");
+    expect(live).not.toContain("秒");
+    expect(html).toMatch(/<ul class="counts" aria-hidden="true">/);
+  });
+
+  it("誕生日当日はカウントダウンのライブリージョンを出さない", () => {
+    const html = render(
+      status({
+        days: 0,
+        hours: 0,
+        minutes: 0,
+        seconds: 0,
+        dateDays: 0,
+        isBirthday: true,
+        isEve: false,
+        age: 37
+      })
+    );
+
+    expect(html).not.toContain('role="status"');
+    expect(html).not.toContain("aria-live");
+    expect(html).not.toContain('class="counts"');
+  });
+});
+
+describe("countdownAnnouncement", () => {
+  it("分単位の残り時間を読み上げ用の文にする", () => {
+    expect(
+      countdownAnnouncement(status({ days: 10, hours: 4, minutes: 3 }))
+    ).toBe("誕生日まであと10日4時間3分");
+  });
+
+  it("秒だけが変わっても文は変わらない", () => {
+    expect(countdownAnnouncement(status({ seconds: 2 }))).toBe(
+      countdownAnnouncement(status({ seconds: 1 }))
+    );
+  });
+
+  it("分が変わると文も変わる", () => {
+    expect(countdownAnnouncement(status({ minutes: 3 }))).not.toBe(
+      countdownAnnouncement(status({ minutes: 2 }))
+    );
+  });
+
+  it("誕生日当日は空文字を返す", () => {
+    expect(countdownAnnouncement(status({ isBirthday: true }))).toBe("");
   });
 });
