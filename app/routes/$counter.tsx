@@ -12,8 +12,8 @@ const TIMELINE_LINK = {
 } as const;
 
 /**
- * スクリーンリーダーに読み上げさせる残り時間の文。
- * 1秒ごとに変わる数字をそのまま読み上げさせないよう、分単位の値だけを使う。
+ * スクリーンリーダーに読ませる残り時間の文。
+ * 1秒ごとに変わる数字の代わりに、分単位の値を読み上げ用のテキストとして使う。
  * 誕生日当日はカウントダウンを出さないので空文字を返す。
  */
 export function countdownAnnouncement(status: BirthdayStatus): string {
@@ -27,7 +27,7 @@ export default function Counter(props: BirthdayStatus) {
   const status = signal(props);
   const announcement = signal(countdownAnnouncement(props));
   // effect の中で signal を読むと依存に追加されてしまうため、lastAnnounced は
-  // signal ではなく素の変数で持つ。分が変わったときだけライブリージョンを更新する。
+  // signal ではなく素の変数で持つ。読み上げ用の文は分が変わったときだけ更新する。
   let lastAnnounced = countdownAnnouncement(props);
 
   effect(() => {
@@ -109,22 +109,17 @@ export default function Counter(props: BirthdayStatus) {
               JavaScriptを許可するとカウントダウンタイマーが動きます
             </noscript>
             <h1 class="display">やまのくの誕生日まで</h1>
-            <p
-              class="sr-only"
-              role="status"
-              aria-live="polite"
-              aria-atomic="true"
-            >
-              {announcement}
-            </p>
-            <ul class="counts" aria-hidden="true">
-              {counts.map(({ unit, value }) => (
-                <li key={unit}>
-                  <span class="count-number">{value}</span>
-                  <span class="count-unit">{unit}</span>
-                </li>
-              ))}
-            </ul>
+            <div role="timer" aria-live="off">
+              <p class="sr-only">{announcement}</p>
+              <ul class="counts" aria-hidden="true">
+                {counts.map(({ unit, value }) => (
+                  <li key={unit}>
+                    <span class="count-number">{value}</span>
+                    <span class="count-unit">{unit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </>
         )}
       </div>

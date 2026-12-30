@@ -113,18 +113,20 @@ describe("Counter", () => {
       false
     );
   });
-  it("スクリーンリーダーには毎秒の数字ではなく分単位の残り時間だけを伝える", () => {
+
+  it("スクリーンリーダーには role=timer の分単位の残り時間を読ませる", () => {
     const html = render(status({ dateDays: 12 }));
 
-    const live = html.match(
-      /<p class="sr-only" role="status" aria-live="polite" aria-atomic="true">([\s\S]*?)<\/p>/
+    expect(html).toMatch(/<div role="timer" aria-live="off">/);
+    const text = html.match(
+      /<div role="timer" aria-live="off"><p class="sr-only">([\s\S]*?)<\/p>/
     )?.[1];
-    expect(live?.trim()).toBe("誕生日まであと10日4時間3分");
-    expect(live).not.toContain("秒");
+    expect(text?.trim()).toBe("誕生日まであと10日4時間3分");
+    expect(text).not.toContain("秒");
     expect(html).toMatch(/<ul class="counts" aria-hidden="true">/);
   });
 
-  it("誕生日当日はカウントダウンのライブリージョンを出さない", () => {
+  it("誕生日当日はタイマーを出さない", () => {
     const html = render(
       status({
         days: 0,
@@ -138,7 +140,7 @@ describe("Counter", () => {
       })
     );
 
-    expect(html).not.toContain('role="status"');
+    expect(html).not.toContain('role="timer"');
     expect(html).not.toContain("aria-live");
     expect(html).not.toContain('class="counts"');
   });
