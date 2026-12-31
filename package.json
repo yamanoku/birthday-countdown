@@ -26,7 +26,7 @@
     "@hono/vite-dev-server": "0.27.0",
     "cf": "1.4.0",
     "miniflare": "5.20261217.1",
-    "takumi-js": "2.24.2",
+    "takumi-js": "2.26.3",
     "vite": "^8.0.0",
     "vitest": "^5.0.0",
     "wrangler": "4.177.0"
